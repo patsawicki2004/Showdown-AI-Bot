@@ -13,8 +13,11 @@ import logging, os, asyncio
 #load_dotenv()
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 #username and password of the showdown account you want the bot to use.
-username=''
-password=''
+bot_username=''
+bot_password=''
+
+#your account name
+my_account_username=''
 #logging.basicConfig(level=logging.INFO)  
 
 def format_boosts(boosts: dict) -> str:
@@ -256,7 +259,7 @@ async def main():
     )
     
     print("Waiting for battles...")
-    await bot.accept_challenges("Dzubek", 1)
+    await bot.accept_challenges(my_account_username, 1)
     print("Battle Finished!")
 
 
